@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+"""
+Universidad Nacional Abierta y a Distancia - UNAD
+Escuela de Ciencias Básicas, Tecnología e Ingeniería - ECBTI
+Fundamentos de Programación - Código: 213022
+Estudiante: Rodolfo Andres Buitrago Porto
+Grupo: 213022_65
+Problema: N.º 1 - Evaluación de compromiso de sesiones de clientes
+"""
+
+# ====================== FUNCIÓN DE CLASIFICACIÓN ======================
+def clasificar_compromiso(duracion, clics):
+    """
+    Determina el nivel de compromiso de una sesión según su duración y clics.
+    
+    Argumentos:
+        duracion (int): Tiempo de la sesión en segundos
+        clics (int): Cantidad de clics realizados por el cliente
+    
+    Retorno:
+        str: Clasificación: "Alto", "Bajo" o "Medio"
+    """
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+# ====================== DATOS INICIALES ======================
+# Matriz con al menos 5 sesiones: [ID_Cliente, Duración_seg, Clics]
+sesiones = [
+    [101, 240, 12],
+    [102, 45, 6],
+    [103, 150, 5],
+    [104, 200, 7],
+    [105, 30, 2]
+]
+
+
+# ====================== GENERAR INFORME ======================
+print("=" * 50)
+print("   INFORME DE NIVEL DE COMPROMISO DE CLIENTES")
+print("=" * 50)
+print(f"{'ID Cliente':<15} | {'Clasificación':<15}")
+print("-" * 50)
+
+for sesion in sesiones:
+    id_cliente = sesion[0]
+    duracion = sesion[1]
+    cantidad_clics = sesion[2]
+    nivel = clasificar_compromiso(duracion, cantidad_clics)
+    print(f"{id_cliente:<15} | {nivel:<15}")
+
+print("=" * 50)
+print("✅ Análisis finalizado con éxito.")
